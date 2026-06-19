@@ -1,0 +1,177 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f0;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+header { margin-bottom: 2rem; }
+header h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 4px; }
+header p { color: #666; font-size: 0.95rem; }
+
+.search-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+.search-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-row input:focus { border-color: #555; }
+.search-row button {
+  padding: 10px 20px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.search-row button:hover { background: #333; }
+.search-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tabs { display: flex; border-bottom: 1px solid #e0e0e0; margin-bottom: 1rem; }
+.tab {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  color: #888;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; font-weight: 500; }
+.tab:hover:not(.active) { color: #444; }
+
+
+.status { font-size: 0.8rem; color: #888; min-height: 20px; margin-bottom: 8px; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* Paper card */
+.paper-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 12px;
+}
+.paper-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; line-height: 1.4; }
+.paper-meta { font-size: 0.8rem; color: #888; margin-bottom: 8px; }
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  background: #eef2ff;
+  color: #3d52c4;
+  border-radius: 4px;
+}
+.paper-abstract { font-size: 0.85rem; color: #555; line-height: 1.65; margin-bottom: 10px; }
+.paper-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 5px 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.btn-sm:hover { background: #f0f0f0; }
+.btn-sm:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-danger { background: #fff0f0 !important; border-color: #f5c0c0 !important; color: #c0392b !important; }
+.btn-danger:hover { background: #ffe0e0 !important; }
+
+.summary-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #f8f9ff;
+  border-left: 3px solid #5b6ef5;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #333;
+}
+.citation-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-family: "Courier New", monospace;
+  color: #444;
+  word-break: break-word;
+  position: relative;
+}
+.copy-small {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+}
+
+
+.review-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.review-toolbar button {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: #fafafa;
+  color: #333;
+  cursor: pointer;
+}
+.review-toolbar button:hover { background: #f0f0f0; }
+#reviewArea {
+  width: 100%;
+  min-height: 340px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  resize: vertical;
+  font-family: inherit;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.spinner {
+  display: inline-block;
+  width: 11px; height: 11px;
+  border: 1.5px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

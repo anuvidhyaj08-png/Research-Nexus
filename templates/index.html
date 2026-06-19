@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Research Nexus</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #000000;
+      color: #e6e6e6;
+      overflow-x: hidden;
+    }
+    #particles {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+      background: #000;
+    }
+    .app {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      color: #00ffcc;
+      letter-spacing: 2px;
+    }
+    header p {
+      opacity: 0.6;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    input {
+      flex: 1;
+      padding: 14px;
+      background: #000;
+      border: 1px solid #222;
+      color: #fff;
+      outline: none;
+    }
+    input:focus {
+      border-color: #00ffcc;
+    }
+    button {
+      padding: 14px 18px;
+      background: #000;
+      border: 1px solid #00ffcc;
+      color: #00ffcc;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #00ffcc;
+      color: #000;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #333;
+      color: #333;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .tab {
+      padding: 10px 14px;
+      background: #000;
+      border: 1px solid #222;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .tab.active {
+      border-color: #00ffcc;
+      color: #00ffcc;
+    }
+    .status {
+      font-size: 0.9rem;
+      color: #00ffcc;
+      min-height: 20px;
+      margin-bottom: 15px;
+    }
+    .panel {
+      display: none;
+      padding: 20px;
+      border: 1px solid #222;
+      min-height: 300px;
+      background: #050505;
+    }
+    .panel.active {
+      display: block;
+    }
+    .empty-state {
+      text-align: center;
+      opacity: 0.5;
+      margin-top: 60px;
+    }
+    .review-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      background: #000;
+      border: 1px solid #222;
+      color: #fff;
+      padding: 15px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #00ffcc;
+    }
+    .btn-danger {
+      border: 1px solid #ff004c;
+      color: #ff004c;
+      background: #000;
+    }
+    .btn-danger:hover {
+      background: #ff004c;
+      color: #000;
+    }
+    .paper-card {
+      background: #0d0d0d !important;
+      border: 1px solid #222 !important;
+      color: #e6e6e6;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+    .paper-card:hover {
+      border-color: #00ffcc !important;
+    }
+    .paper-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #00ffcc;
+      margin-bottom: 6px;
+    }
+    .paper-meta {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .paper-abstract {
+      font-size: 0.9rem;
+      color: #b3b3b3;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .paper-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #0a1412 !important;
+      color: #00ffcc !important;
+      border: 1px solid #004d3d;
+      padding: 2px 6px;
+      font-size: 0.75rem;
+      margin-left: 5px;
+    }
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      background: #000 !important;
+      border: 1px solid #333 !important;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .btn-sm:hover {
+      border-color: #00ffcc !important;
+      color: #00ffcc;
+    }
+    .summary-box {
+      margin-top: 15px;
+      padding: 12px;
+      background: #061210 !important;
+      border-left: 3px solid #00ffcc !important;
+      color: #d1d5db;
+      font-size: 0.9rem;
+    }
+    .citation-box {
+      margin-top: 15px;
+      padding: 12px;
+      background: #141414 !important;
+      border: 1px solid #333;
+      color: #00ffcc;
+      font-family: monospace;
+      font-size: 0.85rem;
+      position: relative;
+    }
+    .copy-small {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: #000 !important;
+      border: 1px solid #00ffcc !important;
+      color: #00ffcc;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .spinner {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border: 2px solid #333;
+      border-top-color: #00ffcc;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="app">
+  <header>
+    <h1>RESEARCH NEXUS</h1>
+    <p>AI-powered academic exploration system</p>
+  </header>
+
+  <div class="search-row">
+    <input type="text" id="topicInput" placeholder="Enter research topic..." />
+    <button id="searchBtn" onclick="searchPapers()">SEARCH</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('papers', this)">PAPERS</button>
+    <button class="tab" onclick="switchTab('review', this)">REVIEW</button>
+  </div>
+
+  <p class="status" id="statusBar"></p>
+
+  <div id="panel-papers" class="panel active">
+    <div class="empty-state" id="emptyState">
+      NO DATA. START SEARCH.
+    </div>
+    <div id="papersList"></div>
+  </div>
+
+  <div id="panel-review" class="panel">
+    <div class="review-toolbar">
+      <button onclick="generateFullReview()">GENERATE</button>
+      <button onclick="copyReview()">COPY</button>
+      <button onclick="downloadReview()">SAVE</button>
+      <button onclick="clearReview()" class="btn-danger">CLEAR</button>
+    </div>
+    <textarea id="reviewArea" placeholder="WRITE REVIEW HERE..."></textarea>
+  </div>
+</div>
+
+<script>
+/* ===== APPLICATION LOGIC ===== */
+let papers = [];
+
+function setStatus(msg, loading = false) {
+  const bar = document.getElementById("statusBar");
+  if (bar) bar.innerHTML = loading ? `<span class="spinner"></span>${msg}` : msg;
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("panel-" + name).classList.add("active");
+}
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
+
+async function searchPapers() {
+  const topic = document.getElementById("topicInput").value.trim();
+  if (!topic) return;
+
+  setStatus("Fetching papers...", true);
+  document.getElementById("emptyState").style.display = "none";
+  document.getElementById("papersList").innerHTML = "";
+  document.getElementById("searchBtn").disabled = true;
+
+  try {
+    const data = await post("/api/search", { topic });
+    document.getElementById("searchBtn").disabled = false;
+
+    if (data.error) {
+      setStatus(`Error: ${data.error}`);
+      document.getElementById("emptyState").style.display = "";
+      return;
+    }
+
+    papers = data.papers || [];
+    if (!papers.length) {
+      setStatus("No papers found. Try a different topic.");
+      document.getElementById("emptyState").style.display = "";
+      return;
+    }
+
+    setStatus(`Found ${papers.length} papers`);
+    renderPapers();
+  } catch (err) {
+    document.getElementById("searchBtn").disabled = false;
+    setStatus("Failed to connect to local server.");
+    document.getElementById("emptyState").style.display = "";
+  }
+}
+
+function renderPapers() {
+  const list = document.getElementById("papersList");
+  list.innerHTML = "";
+
+  papers.forEach((p, i) => {
+    const authors = (p.authors || [])
+      .slice(0, 3)
+      .map((a) => a.name)
+      .join(", ") + (p.authors?.length > 3 ? " et al." : "");
+
+    const doi = p.externalIds?.DOI || "";
+    const card = document.createElement("div");
+    card.className = "paper-card";
+    card.id = `paper-${i}`;
+    card.innerHTML = `
+      <div class="paper-title">${p.title}</div>
+      <div class="paper-meta">
+        ${authors} · ${p.year || "—"} · ${p.venue || "Unknown venue"}
+        ${p.citationCount ? `· <span class="badge">${p.citationCount} citations</span>` : ""}
+      </div>
+      <div class="paper-abstract">${(p.abstract || "")}</div>
+      <div class="paper-actions">
+        <button class="btn-sm" onclick="summarize(${i})">Summarize</button>
+        <button class="btn-sm" onclick="cite(${i})">Cite (APA)</button>
+        <button class="btn-sm" onclick="addToReview(${i})">+ Add to review</button>
+        ${doi ? `<a class="btn-sm" href="https://doi.org/${doi}" target="_blank" style="text-decoration:none;">View ↗</a>` : ""}
+      </div>
+      <div id="extra-${i}"></div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+async function summarize(i) {
+  const extra = document.getElementById(`extra-${i}`);
+  disableCardBtns(i, true);
+  extra.innerHTML = `<div class="summary-box"><span class="spinner"></span> Summarizing...</div>`;
+
+  const data = await post("/api/summarize", { paper: papers[i] });
+  extra.innerHTML = data.error
+    ? `<div class="summary-box">Error: ${data.error}</div>`
+    : `<div class="summary-box">${data.summary}</div>`;
+
+  disableCardBtns(i, false);
+}
+
+async function cite(i) {
+  const extra = document.getElementById(`extra-${i}`);
+  disableCardBtns(i, true);
+  extra.innerHTML = `<div class="citation-box"><span class="spinner"></span> Generating citation...</div>`;
+
+  const data = await post("/api/cite", { paper: papers[i] });
+  if (data.error) {
+    extra.innerHTML = `<div class="citation-box">Error: ${data.error}</div>`;
+  } else {
+    extra.innerHTML = `
+      <div class="citation-box">
+        <button class="copy-small" onclick="copyText('cit-${i}')">Copy</button>
+        <span id="cit-${i}">${data.citation}</span>
+      </div>`;
+  }
+  disableCardBtns(i, false);
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text);
+}
+
+function addToReview(i) {
+  const p = papers[i];
+  const authors = (p.authors || [])
+    .slice(0, 3)
+    .map((a) => a.name)
+    .join(", ") + (p.authors?.length > 3 ? " et al." : "");
+
+  const area = document.getElementById("reviewArea");
+  const entry = `[${p.year}] ${p.title}\n${authors}\n\n${p.abstract || ""}...`;
+  area.value = area.value ? area.value + "\n\n" + entry : entry;
+
+  const tabs = document.querySelectorAll(".tab");
+  switchTab("review", tabs[1]);
+}
+
+async function generateFullReview() {
+  if (!papers.length) { alert("Search for papers first."); return; }
+
+  setStatus("Generating literature review...", true);
+  const area = document.getElementById("reviewArea");
+  area.value = "Generating...";
+  const tabs = document.querySelectorAll(".tab");
+  switchTab("review", tabs[1]);
+
+  const topic = document.getElementById("topicInput").value;
+  const data = await post("/api/review", { papers, topic });
+
+  area.value = data.error ? `Error: ${data.error}` : data.review;
+  setStatus("Literature review ready");
+}
+
+function copyReview() {
+  navigator.clipboard.writeText(document.getElementById("reviewArea").value);
+  setStatus("Copied!");
+  setTimeout(() => setStatus(""), 2000);
+}
+
+function downloadReview() {
+  const text = document.getElementById("reviewArea").value;
+  const topic = document.getElementById("topicInput").value || "literature-review";
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = topic.replace(/\s+/g, "-").toLowerCase() + "-review.txt";
+  a.click();
+}
+
+function clearReview() {
+  document.getElementById("reviewArea").value = "";
+}
+
+function disableCardBtns(i, state) {
+  document.querySelectorAll(`#paper-${i} .btn-sm`).forEach((b) => (b.disabled = state));
+}
+
+document.getElementById("topicInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") searchPapers();
+});
+
+/* ===== PARTICLE BACKGROUND ===== */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particlesArray = [];
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 1.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+  draw() {
+    ctx.fillStyle = "#00ffcc";
+    ctx.fillRect(this.x, this.y, 1.2, 1.2);
+  }
+}
+function init() {
+  particlesArray = [];
+  for (let i = 0; i < 120; i++) {
+    particlesArray.push(new Particle());
+  }
+}
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particlesArray.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+init();
+animate();
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  init();
+});
+</script>
+</body>
+</html>
